@@ -1,0 +1,75 @@
+:root{
+  --bg1: #0b132b; --bg2: #1f4068;
+  --panel: rgba(255,255,255,0.06);
+  --accent: #ffd24d;
+  --glass: rgba(255,255,255,0.04);
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#fff;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* Topbar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;position:relative;z-index:40}
+.title{font-weight:800;font-size:20px;letter-spacing:0.6px}
+.top-controls{display:flex;gap:8px;align-items:center}
+
+/* Main layout */
+.main{display:flex;justify-content:center;align-items:center;padding:10px 24px;}
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;width:92%;max-width:1200px}
+.portal{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:22px;text-align:left;cursor:pointer;box-shadow:0 8px 40px rgba(0,0,0,0.45);transition:transform .28s, box-shadow .28s}
+.portal:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 14px 60px rgba(0,0,0,0.6)}
+.portal-icon{font-size:42px;margin-bottom:8px;display:inline-block}
+.portal h3{margin:0 0 6px 0}
+.portal p{opacity:0.85;margin:0}
+
+/* Footer */
+.footer{position:fixed;left:18px;right:18px;bottom:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:0.95;z-index:40}
+
+/* Warp & Particle Canvas */
+#warpCanvas, #particleCanvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#mascot{position:fixed;left:-100px;top:20%;font-size:36px;z-index:50;pointer-events:none;opacity:0}
+
+/* Modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60}
+.modal-card{width:720px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:12px;padding:14px;box-shadow:0 20px 80px rgba(0,0,0,0.6)}
+.modal-header{display:flex;justify-content:space-between;align-items:center}
+.tabbar{display:flex;gap:6px;margin:12px 0}
+.tab{padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+.tab.active{background:linear-gradient(90deg,#ffd86b,#ff7b7b);color:#000}
+.tab-content{min-height:160px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.primary{background:linear-gradient(90deg,#5ee7df,#b490ca);border:none;padding:10px 16px;border-radius:8px;cursor:pointer}
+
+/* Quick Panel (draggable) */
+.quick-panel{position:fixed;right:18px;bottom:18px;width:220px;background:rgba(0,0,0,0.6);padding:8px;border-radius:10px;z-index:80}
+.qp-head{display:flex;justify-content:space-between;align-items:center;user-select:none;cursor:move;padding:2px 4px}
+.qp-body{margin-top:8px}
+.qp-body label{display:block;margin:6px 0;font-size:13px}
+
+/* small responsive */
+@media (max-width:720px){
+  .modal-card{width:92%}
+  .portal-grid{gap:16px}
+  .portal{padding:16px}
+  .qp-body{display:none}
+}
+
+/* buttons text */
+.btn{
+  background: var(--panel);
+  border: none;
+  color: white !important;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.3s, transform 0.2s;
+}

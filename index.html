@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dynasty Hub — Polished Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="title">🌍 Dynasty Hub — Polished</div>
+      <div class="top-controls">
+        <select id="trackSelect" aria-label="Music track"></select>
+        <button id="muteBtn" title="Mute/Unmute">🔊</button>
+        <button id="settingsBtn" title="Open settings">⚙️ Settings</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="portal-grid" id="portalGrid">
+        <article class="portal portal--nam" data-target="tran-hoang-nam.html">
+          <div class="portal-icon">🏯</div>
+          <h3>Tran Hoang Nam’s Dynasty</h3>
+          <p>Bookstores, puppies, iPhone photos, and family drama.</p>
+        </article>
+
+        <article class="portal portal--quach" data-target="quach-duy-truong.html">
+          <div class="portal-icon">⚔️</div>
+          <h3>Quách Duy Trường’s Dynasty</h3>
+          <p>Battle-hardened clan ready to fight.</p>
+        </article>
+
+        <article class="portal portal--tung" data-target="nguyen-minh-tung.html">
+          <div class="portal-icon">⏰</div>
+          <h3>Nguyễn Minh Tùng’s Dynasty</h3>
+          <p>Gunny servers, clock towers & birds riding bikes.</p>
+        </article>
+
+        <article class="portal portal--hanoi" data-target="hanoi-university.html">
+          <div class="portal-icon">🎓</div>
+          <h3>National University of Hanoi</h3>
+          <p>Eagles on colored rocks, scientists inspected by Sam & PewDiePie.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div id="visitStats">Visits — Nam: <span id="v-nam">0</span> • Quách: <span id="v-quach">0</span> • Tùng: <span id="v-tung">0</span> • Hanoi: <span id="v-hanoi">0</span></div>
+      <div class="hint">Tip: hover portals, then click to warp — open Settings to customize.</div>
+    </footer>
+
+    <!-- Warp canvas + particle canvas + mascot element -->
+    <canvas id="warpCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+    <div id="mascot" aria-hidden="true">🐦</div>
+
+    <!-- Settings Modal (full) -->
+    <div id="settingsModal" class="modal">
+      <div class="modal-card">
+        <header class="modal-header">
+          <h2>⚙ Hub Settings</h2>
+          <button id="modalClose">✕</button>
+        </header>
+
+        <nav class="tabbar">
+          <button class="tab active" data-tab="general">General</button>
+          <button class="tab" data-tab="visual">Visual</button>
+          <button class="tab" data-tab="audio">Audio</button>
+          <button class="tab" data-tab="extras">Extras</button>
+        </nav>
+
+        <div class="tab-content">
+          <section id="tab-general" class="tab-panel active">
+            <label>Theme:
+              <select id="themeSelect">
+                <option value="green">Green</option>
+                <option value="cyberpunk">Cyberpunk</option>
+                <option value="temple">Temple</option>
+                <option value="space">Space</option>
+                <option value="secret">Secret (unlockable)</option>
+              </select>
+            </label>
+            <label>Transition:
+              <select id="transitionSelect">
+                <option value="zoom">Zoom</option>
+                <option value="fade">Fade</option>
+                <option value="slide">Slide</option>
+              </select>
+            </label>
+          </section>
+
+          <section id="tab-visual" class="tab-panel">
+            <label>Particles:
+              <select id="particleSelect">
+                <option value="none">None</option>
+                <option value="blossom">Blossoms</option>
+                <option value="spark">Sparks</option>
+                <option value="eagle">Eagles</option>
+                <option value="secret">Secret (unlockable)</option>
+                <option value="cucquang">Cuc Quang</option>
+                <option value="gregorianchant">Gregorian Chant</option>
+                <option value="itsiken">Itsiken</option>
+              </select>
+            </label>
+            <label>Density: <input id="particleDensity" type="range" min="10" max="120" value="40"></label>
+            <label>Speed: <input id="particleSpeed" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+            <label><input id="dayNightToggle" type="checkbox"> Day/Night Cycle</label>
+          </section>
+
+          <section id="tab-audio" class="tab-panel">
+            <label>Music Track: <select id="trackList"></select></label>
+            <label>Music Volume: <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+            <label>SFX Volume: <input id="sfxVolume" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+            <label><input id="shuffleToggle" type="checkbox"> Shuffle tracks</label>
+          </section>
+
+          <section id="tab-extras" class="tab-panel">
+            <label>Mascot: <input id="mascotToggle" type="checkbox" checked> Show</label>
+            <label>Easter Egg Hint: <small>Press Up Down Up Down Left Right Left Right (U D U D L R L R)</small></label>
+            <button id="resetPrefs">Reset Preferences</button>
+          </section>
+        </div>
+
+        <footer class="modal-footer">
+          <button id="saveSettings" class="primary">Save</button>
+          <button id="cancelSettings">Cancel</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Quick Settings (draggable, collapsible) -->
+    <div id="quickPanel" class="quick-panel">
+      <div id="qpHead" class="qp-head"><span>⚙ Quick</span><button id="qpToggle">−</button></div>
+      <div id="qpBody" class="qp-body">
+        <label>Theme <select id="qpTheme"><option>green</option><option>cyberpunk</option><option>temple</option><option>space</option></select></label>
+        <label>Particles <select id="qpParticles"><option>none</option><option>blossom</option><option>spark</option><option>eagle</option><option>cucquang</option><option>gregorianchant</option><option>itsiken</option><option>museum</option><option>simon-kessler</option></select></label>
+        <label>Volume <input id="qpVolume" type="range" min="0" max="1" step="0.05"></label>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

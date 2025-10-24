@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quách Duy Trương — Dynasty Hub</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7dd3fc; --accent-2:#fda4af; --glass: rgba(255,255,255,0.04);
+      --ui-radius:14px;
+    }
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{margin:0;background:linear-gradient(180deg,#061022 0%, #071028 50%, #041018 100%);color:#dbeafe !important;min-height:100vh}
+    header{display:flex;align-items:center;gap:16px;padding:18px 28px}
+    header h1{margin:0;font-size:20px;letter-spacing:0.6px}
+    .container{max-width:1150px;margin:18px auto;padding:18px}
+
+    /* HUB */
+    .hub{display:grid;grid-template-columns:360px 1fr;gap:18px}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:var(--ui-radius);box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+
+    .left{display:flex;flex-direction:column;gap:12px}
+    .dynasty-card{padding:14px;border-radius:12px;background:var(--card);}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stat{padding:10px;background:var(--glass);border-radius:10px;text-align:center}
+    .stat .label{font-size:12px;color:#9fb4d8}
+    .stat .value{font-weight:700;font-size:18px}
+
+    .rooms{display:flex;flex-direction:column;gap:10px}
+    .room-btn{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(13,27,43,0.35), rgba(9,18,30,0.2));cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+    .room-btn:hover{transform:translateY(-3px);transition:all .15s}
+
+    /* stage (right) */
+    .stage{min-height:520px;padding:12px;}
+    .stage .room{display:none;height:100%}
+    .stage .room.active{display:block}
+
+    /* Ice Cream Store */
+    .shop-grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .item{padding:10px;background:#071826;border-radius:10px}
+    .customer-window{padding:12px;background:linear-gradient(180deg,#071826,#04212a);border-radius:10px}
+
+    /* Arena */
+    .arena-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .healthbar{height:12px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden}
+    .healthbar > i{display:block;height:100%;background:linear-gradient(90deg,#ee6aa7,#7dd3fc)}
+    .arena-actions{display:flex;gap:8px}
+    .btn{padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,#0b1220,#0f1a2a);border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+    /* Training */
+    .training-opts{display:flex;gap:8px}
+
+    /* Computer Room */
+    .codebox{background:#071028;padding:14px;border-radius:10px;min-height:220px}
+
+    /* Summoning Room */
+    .summon-stage{display:flex;flex-direction:column;align-items:center;gap:10px;justify-content:center;height:420px}
+    .pentagram{width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 40% 30%, rgba(255,255,255,0.03), transparent 20%), linear-gradient(180deg,#071026,#020511);display:flex;align-items:center;justify-content:center;position:relative}
+    .spark{position:absolute;width:8px;height:8px;border-radius:50%;opacity:0.9;box-shadow:0 0 12px rgba(255,255,255,0.7),0 0 30px rgba(125,211,252,0.2)}
+
+    /* small helpers */
+    .row{display:flex;gap:8px;align-items:center}
+    .muted{color:#93c5fd77;font-size:13px}
+    footer{padding:12px;text-align:center;color:#93c5fd66}
+
+    @media (max-width:980px){.hub{grid-template-columns:1fr;}.shop-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='42' height='42'><rect rx='8' width='42' height='42' fill='%237dd3fc'/></svg>" alt="logo" style="width:42px;height:42px;border-radius:10px;"/>
+    <div>
+      <h1>Quách Duy Trường — Dynasty Hub</h1>
+      <div class="muted">Self-contained dynasty module — Ice Cream, Arena (turn-based), Training, Computer & Summoning 666</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hub">
+      <div class="panel left">
+        <div class="dynasty-card">
+          <h3 style="margin:0">Quách Duy Trường</h3>
+          <div class="muted" style="margin-top:6px">Dynasty hub — your personal section</div>
+          <div style="height:10px"></div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="label">Coins</div>
+              <div id="stat-coins" class="value">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Strength</div>
+              <div id="stat-strength" class="value">1</div>
+            </div>
+            <div class="stat">
+              <div class="label">HP / Max</div>
+              <div id="stat-hp" class="value">30 / 30</div>
+            </div>
+            <div class="stat">
+              <div class="label">XP / Level</div>
+              <div id="stat-xp" class="value">0 / 100</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="rooms">
+          <div class="room-btn" data-room="icecream">🍦 Ice Cream Store <span class="muted">Sell & earn coins</span></div>
+          <div class="room-btn" data-room="arena">⚔ Combat Arena <span class="muted">Turn-based duels</span></div>
+          <div class="room-btn" data-room="training">🏋 Training Grounds <span class="muted">Spend time to gain strength</span></div>
+          <div class="room-btn" data-room="computer">💻 Computer Room <span class="muted">View records & save</span></div>
+          <div class="room-btn" data-room="summon">🔮 Summoning Room 666 <span class="muted">Rituals & surprises</span></div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="panel" style="padding:10px;background:linear-gradient(180deg,#061826,#031018);">
+          <div class="muted">Quick Actions</div>
+          <div style="height:8px"></div>
+          <div class="row">
+            <button class="btn" id="save-btn">Save</button>
+            <button class="btn" id="load-btn">Load</button>
+            <button class="btn" id="reset-btn">Reset</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel stage">
+        <!-- Ice Cream -->
+        <div id="room-icecream" class="room active">
+          <h2>🍦 Ice Cream Store</h2>
+          <div class="shop-grid">
+            <div>
+              <div class="menu">
+                <!-- items generated by JS -->
+              </div>
+              <div style="height:10px"></div>
+              <div class="customer-window" id="customer-window">
+                <strong>Customer Queue</strong>
+                <div id="customer-list" style="margin-top:8px"></div>
+                <div style="height:8px"></div>
+                <div class="row">
+                  <button class="btn" id="spawn-customer">Spawn Customer</button>
+                  <button class="btn" id="serve-next">Serve Next</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="panel" style="padding:12px">
+                <div class="muted">Cashier</div>
+                <div style="height:8px"></div>
+                <div>Register Balance: <strong id="register-balance">0</strong> coins</div>
+                <div style="height:10px"></div>
+                <div class="muted">Recent Sales</div>
+                <ul id="sales-log" style="margin-top:8px;max-height:220px;overflow:auto"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arena -->
+        <div id="room-arena" class="room">
+          <h2>⚔ Combat Arena — Turn-based</h2>
+          <div class="arena-top">
+            <div>
+              <div><strong>Opponent</strong></div>
+              <div id="opp-name" class="muted">—</div>
+              <div style="height:8px"></div>
+              <div class="healthbar" style="width:280px"><i id="opp-hpbar" style="width:100%"></i></div>
+            </div>
+            <div>
+              <div><strong>You</strong></div>
+              <div id="player-name" class="muted">Trường</div>
+              <div style="height:8px"></div>
+              <div class="healthbar" style="width:280px"><i id="player-hpbar" style="width:100%"></i></div>
+            </div>
+            <div class="arena-actions">
+              <button class="btn" id="btn-attack">Attack</button>
+              <button class="btn" id="btn-defend">Defend</button>
+              <button class="btn" id="btn-run">Run</button>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+          <div id="arena-log" style="background:#041022;padding:12px;border-radius:10px;min-height:160px;overflow:auto"></div>
+          <div style="height:12px"></div>
+          <div class="row"><button class="btn" id="start-duel">Start Duel</button><div class="muted">Reward on win scales with opponent level</div></div>
+        </div>
+
+        <!-- Training -->
+        <div id="room-training" class="room">
+          <h2>🏋 Training Grounds</h2>
+          <div class="muted">Spend coins & time to train. Strength increases improve arena damage.</div>
+          <div style="height:8px"></div>
+          <div class="training-opts">
+            <div style="padding:12px;background:#071526;border-radius:10px;min-width:200px">
+              <div><strong>Quick Session</strong></div>
+              <div class="muted">Cost: 10 coins — +3 XP</div>
+              <div style="height:8px"></div>
+              <button class="btn" id="train-quick">Train (10 coins)</button>
+            </div>
+            <div style="padding:12px;background:#071526;border-radius:10px;min-width:200px">
+              <div><strong>Intense Session</strong></div>
+              <div class="muted">Cost: 40 coins — +20 XP & +1 Strength</div>
+              <div style="height:8px"></div>
+              <button class="btn" id="train-intense">Train (40 coins)</button>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+          <div id="training-log" style="background:#021018;padding:12px;border-radius:10px;min-height:120px;overflow:auto"></div>
+        </div>
+
+        <!-- Computer Room -->
+        <div id="room-computer" class="room">
+          <h2>💻 Computer Room — Dynasty Records</h2>
+          <div class="muted">View & export dynasty stats. Local save/load included.</div>
+          <div style="height:8px"></div>
+          <div class="codebox">
+            <pre id="export-area" style="white-space:pre-wrap;margin:0;font-size:13px;color:#cfe9ff"></pre>
+          </div>
+        </div>
+
+        <!-- Summoning Room 666 -->
+        <div id="room-summon" class="room">
+          <h2>🔮 Summoning Room 666</h2>
+          <div class="muted">Spend coins to invoke a summoning ritual. Random outcomes: buffs, coins, or a quirky pet.</div>
+          <div style="height:12px"></div>
+          <div class="summon-stage">
+            <div class="pentagram" id="pentagram">
+              <!-- sparks generated by JS -->
+            </div>
+            <div class="row">
+              <button class="btn" id="summon-btn">Summon (cost: 60 coins)</button>
+              <div id="summon-result" class="muted">—</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>Dynasty module — built for Quách Duy Trường. Want replication for other dynasties next?</footer>
+  </div>
+
+  <script>
+    /***** Core state shared across rooms *****/
+    const state = {
+      coins: 50,
+      strength: 1,
+      hp: 30,
+      maxHp: 30,
+      xp: 0,
+      xpToLevel: 100,
+      level: 1,
+      register: 0
+    };
+
+    // Helpers
+    function $(q) { return document.querySelector(q) }
+    function $all(q){ return document.querySelectorAll(q) }
+
+    function renderStats(){
+      $('#stat-coins').innerText = Math.floor(state.coins);
+      $('#stat-strength').innerText = state.strength;
+      $('#stat-hp').innerText = `${state.hp} / ${state.maxHp}`;
+      $('#stat-xp').innerText = `${state.xp} / ${state.xpToLevel}`;
+    }
+
+    // ROOM NAV
+    $all('.room-btn').forEach(b=> b.addEventListener('click', ()=>{
+      const r = b.dataset.room;
+      $all('.room').forEach(el=>el.classList.remove('active'));
+      $(`#room-${r}`).classList.add('active');
+      // refresh export area
+      if(r==='computer') updateExport();
+    }))
+
+    // Save / Load / Reset
+    $('#save-btn').addEventListener('click', ()=>{
+      localStorage.setItem('quach_dynasty', JSON.stringify(state));
+      alert('Saved dynasty state to localStorage.')
+    })
+    $('#load-btn').addEventListener('click', ()=>{
+      const blob = localStorage.getItem('quach_dynasty');
+      if(blob) Object.assign(state, JSON.parse(blob));
+      renderStats(); updateExport(); alert('Loaded saved state.');
+    })
+    $('#reset-btn').addEventListener('click', ()=>{
+      if(!confirm('Reset dynasty state?')) return;
+      state.coins=50; state.strength=1; state.hp=30; state.maxHp=30; state.xp=0; state.xpToLevel=100; state.level=1; state.register=0;
+      renderStats(); updateExport(); alert('Reset done.')
+    })
+
+    renderStats();
+
+    /***** ICE CREAM STORE *****/
+    const menuItems = [
+      {id:'van',name:'Vanilla Cone',price:8,desc:'Classic cone'},
+      {id:'choc',name:'Chocolate Sundae',price:12,desc:'Rich & sweet'},
+      {id:'mango',name:'Mango Sorbet',price:10,desc:'Fruity burst'},
+      {id:'matcha',name:'Matcha Scoop',price:11,desc:'Bitter-sweet green'}
+    ];
+
+    function buildMenu(){
+      const menu = $('.menu'); menu.innerHTML='';
+      menuItems.forEach(it=>{
+        const div = document.createElement('div'); div.className='item';
+        div.innerHTML = `<strong>${it.name}</strong><div class="muted">${it.desc}</div><div style='height:6px'></div><div>Price: ${it.price} coins</div><div style='height:6px'></div><button class='btn sell' data-id='${it.id}'>Sell</button>`;
+        menu.appendChild(div);
+      })
+      $all('.sell').forEach(b=>b.addEventListener('click', ()=>{
+        const id = b.dataset.id; const it = menuItems.find(m=>m.id===id);
+        state.register += it.price; state.coins += it.price;
+        $('#register-balance').innerText = Math.floor(state.register);
+        const li = document.createElement('li'); li.innerText = `Sold ${it.name} for ${it.price}c`;
+        $('#sales-log').prepend(li);
+        renderStats();
+      }))
+    }
+
+    // customer queue
+    const customers = [];
+    function spawnCustomer(){
+      const choice = menuItems[Math.floor(Math.random()*menuItems.length)];
+      const pay = Math.ceil(choice.price * (1 + Math.random()*0.6));
+      const cust = {id:Date.now(),want:choice.name,price:pay}
+      customers.push(cust); renderCustomerList();
+    }
+    function renderCustomerList(){
+      const el = $('#customer-list'); el.innerHTML='';
+      customers.forEach(c=>{ const d = document.createElement('div'); d.innerText = `${c.want} — will pay ${c.price}c`; el.appendChild(d)});
+    }
+    $('#spawn-customer').addEventListener('click', ()=>spawnCustomer());
+    $('#serve-next').addEventListener('click', ()=>{
+      if(customers.length===0) return alert('No customers in queue');
+      const c = customers.shift(); state.coins += c.price; state.register += c.price;
+      $('#register-balance').innerText = Math.floor(state.register);
+      const li = document.createElement('li'); li.innerText = `Customer bought ${c.want} paying ${c.price}c`;
+      $('#sales-log').prepend(li);
+      renderCustomerList(); renderStats();
+    })
+
+    buildMenu(); $('#register-balance').innerText = Math.floor(state.register);
+
+    /***** TRAINING *****/
+    function checkLevelUp(){
+      while(state.xp >= state.xpToLevel){
+        state.xp -= state.xpToLevel; state.level++; state.strength += 1; state.xpToLevel = Math.floor(state.xpToLevel * 1.2 + 20);
+        state.maxHp += 5; state.hp = state.maxHp;
+        const n = document.createElement('div'); n.innerText = `Leveled up! Now level ${state.level}. Strength increased.`; $('#training-log').prepend(n);
+      }
+    }
+    $('#train-quick').addEventListener('click', ()=>{
+      if(state.coins < 10) return alert('Not enough coins');
+      state.coins -= 10; state.xp += 3; $('#training-log').prepend(document.createElement('div')).innerText = 'Quick session: +3 XP'; checkLevelUp(); renderStats();
+    })
+    $('#train-intense').addEventListener('click', ()=>{
+      if(state.coins < 40) return alert('Not enough coins');
+      state.coins -= 40; state.xp += 20; state.strength += 1; $('#training-log').prepend(document.createElement('div')).innerText = 'Intense session: +20 XP and +1 Strength'; checkLevelUp(); renderStats();
+    })
+
+    /***** ARENA (TURN-BASED) *****/
+    let arena = {inBattle:false,enemy:null}
+
+    function genEnemy(){
+      const lvl = Math.max(1, Math.floor(Math.random()* (state.level+2)));
+      const hp = 20 + lvl*8; const atk = 2 + lvl*2; const name = ['Brute','Wolf','Bandit','Challenger','Swordsman'][Math.floor(Math.random()*5)];
+      return {name:`Lv${lvl} ${name}`, lvl, hp, maxHp:hp, atk}
+    }
+
+    function startDuel(){
+      if(arena.inBattle) return;
+      arena.enemy = genEnemy(); arena.inBattle=true; state.hp = state.maxHp; updateArenaUI(); logArena(`A wild ${arena.enemy.name} appears!`);
+    }
+    function updateArenaUI(){
+      $('#opp-name').innerText = arena.enemy ? arena.enemy.name : '—';
+      const oppPerc = arena.enemy ? Math.max(0,(arena.enemy.hp / arena.enemy.maxHp)*100) : 0;
+      $('#opp-hpbar').style.width = oppPerc + '%';
+      const playerPerc = Math.max(0,(state.hp/state.maxHp)*100);
+      $('#player-hpbar').style.width = playerPerc + '%';
+      renderStats();
+    }
+    function logArena(text){ const el = document.createElement('div'); el.innerText = text; $('#arena-log').prepend(el); }
+
+    $('#start-duel').addEventListener('click', ()=> startDuel());
+
+    // Player actions
+    $('#btn-attack').addEventListener('click', ()=>{
+      if(!arena.inBattle) return alert('No duel in progress');
+      // Player attacks
+      const hit = Math.max(1, Math.floor(state.strength + Math.random()*6));
+      arena.enemy.hp -= hit; logArena(`You strike for ${hit} damage.`);
+      if(arena.enemy.hp <= 0){
+        logArena(`Enemy defeated! You win ${arena.enemy.lvl*12} coins and 15 XP.`);
+        state.coins += arena.enemy.lvl*12; state.xp += 15; arena.inBattle=false; arena.enemy=null; checkLevelUp(); updateArenaUI(); return;
+      }
+      // Enemy's turn
+      const ehit = Math.max(1, Math.floor(arena.enemy.atk + Math.random()*4));
+      state.hp -= ehit; logArena(`${arena.enemy.name} hits you for ${ehit}.`);
+      if(state.hp <= 0){
+        state.hp = 1; logArena('You were knocked out! You escape with 0 coins reward.'); arena.inBattle=false; arena.enemy=null; updateArenaUI(); return;
+      }
+      updateArenaUI();
+    })
+
+    $('#btn-defend').addEventListener('click', ()=>{
+      if(!arena.inBattle) return alert('No duel in progress');
+      // Reduced enemy damage
+      const hit = Math.max(1, Math.floor(state.strength + Math.random()*4));
+      arena.enemy.hp -= hit; logArena(`(Defend) You carefully hit for ${hit}.`);
+      if(arena.enemy.hp <= 0){ logArena(`Enemy defeated! You win ${arena.enemy.lvl*12} coins and 10 XP.`); state.coins += arena.enemy.lvl*12; state.xp += 10; arena.inBattle=false; arena.enemy=null; checkLevelUp(); updateArenaUI(); return; }
+      const ehit = Math.max(0, Math.floor((arena.enemy.atk + Math.random()*3)/2));
+      state.hp -= ehit; logArena(`${arena.enemy.name} strikes but deals only ${ehit} (you defended).`);
+      if(state.hp <= 0){ state.hp = 1; logArena('You were knocked out!'); arena.inBattle=false; arena.enemy=null; updateArenaUI(); return; }
+      updateArenaUI();
+    })
+
+    $('#btn-run').addEventListener('click', ()=>{
+      if(!arena.inBattle) return alert('No duel in progress');
+      const chance = Math.random();
+      if(chance > 0.5){ logArena('You successfully escaped the duel.'); arena.inBattle=false; arena.enemy=null; }
+      else { const ehit = Math.max(1, Math.floor(arena.enemy.atk + Math.random()*4)); state.hp -= ehit; logArena(`Escape failed — ${arena.enemy.name} hits you for ${ehit}.`); if(state.hp<=0) { state.hp=1; logArena('You were knocked out while escaping.'); arena.inBattle=false; arena.enemy=null; } }
+      updateArenaUI();
+    })
+
+    /***** SUMMONING ROOM 666 *****/
+    // build sparks
+    const pent = $('#pentagram');
+    function makeSparks(){
+      pent.innerHTML='';
+      for(let i=0;i<14;i++){
+        const s=document.createElement('div'); s.className='spark';
+        s.style.left = `${30 + Math.random()*240}px`; s.style.top = `${30 + Math.random()*240}px`;
+        s.style.transform = `scale(${0.6+Math.random()*1.6})`;
+        s.style.opacity = 0; s.style.transition = 'opacity .6s ease, transform .8s ease';
+        pent.appendChild(s);
+        setTimeout(()=>{ s.style.opacity = 1; s.style.transform = `scale(${1.2+Math.random()*1.8}) translateY(-${10+Math.random()*40}px)`}, 200 + i*60);
+      }
+    }
+    makeSparks();
+
+    $('#summon-btn').addEventListener('click', ()=>{
+      if(state.coins < 60) return alert('Not enough coins to summon.');
+      state.coins -= 60; renderStats(); $('#summon-result').innerText = 'Summoning...';
+      // random outcome
+      setTimeout(()=>{
+        const r = Math.random();
+        if(r < 0.35){ // coins
+          const gain = 20 + Math.floor(Math.random()*60); state.coins += gain; $('#summon-result').innerText = `Found treasure: +${gain} coins!`;
+        } else if(r < 0.65){ // buff
+          state.strength += 1; $('#summon-result').innerText = `You feel stronger (+1 Strength)!`;
+        } else if(r < 0.9){ // xp
+          const xp = 30 + Math.floor(Math.random()*60); state.xp += xp; $('#summon-result').innerText = `Arcane insight: +${xp} XP`;
+        } else { // pet
+          $('#summon-result').innerText = `A quirky spirit appears and leaves you a lucky coin.`; state.coins += 15; }
+        makeSparks(); renderStats(); updateExport();
+      }, 1200)
+    })
+
+    /***** COMPUTER ROOM: export / view state *****/
+    function updateExport(){
+      $('#export-area').innerText = JSON.stringify(state, null, 2);
+    }
+    updateExport();
+
+    // initialize arena log and training log with hint
+    $('#arena-log').innerHTML = '<div class="muted">No duel started. Click "Start Duel" to face a challenger.</div>';
+    $('#training-log').innerHTML = '<div class="muted">Use training sessions to gain XP and strength.</div>';
+
+    // initial sparks
+    setInterval(()=>{ document.querySelectorAll('.spark').forEach(s=>{ s.style.opacity = Math.random()*0.9; s.style.transform = `scale(${0.8+Math.random()*1.6}) translateY(-${5+Math.random()*20}px)` }) }, 1000);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quách Duy Trường - Dynasty Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #222, #111);
+      color: #eee;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      padding: 20px;
+      background: #333;
+      margin: 0;
+    }
+    .dynasty-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .dynasty {
+      background: #444;
+      border-radius: 10px;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .dynasty:hover {
+      background: #666;
+    }
+    .room {
+      display: none;
+      padding: 20px;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .store-item, .log {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynasty Hub</h1>
+  <div class="dynasty-list">
+    <div class="dynasty" onclick="openDynasty('quach')">Quách Duy Trường</div>
+    <div class="dynasty" onclick="openDynasty('tran')">Trần Hoàng Nam</div>
+    <div class="dynasty" onclick="openDynasty('levanlam')">Lê Văn Lam</div>
+    <div class="dynasty" onclick="openDynasty('simeon')">Simeon Hansen</div>
+    <div class="dynasty" onclick="openDynasty('phamhai')">Phạm Hoàng Hải</div>
+    <div class="dynasty" onclick="openDynasty('trankhoi')">Trần Khôi Nguyên</div>
+    <div class="dynasty" onclick="openDynasty('phambich')">Phạm Bích Thủy</div>
+  </div>
+
+  <!-- Quách Duy Trường -->
+  <div id="quach" class="room">
+    <h2>Quách Duy Trường's Dynasty</h2>
+    <button onclick="enterRoom('icecream')">🍦 Ice Cream Store</button>
+    <button onclick="enterRoom('arena')">⚔ Combat Arena</button>
+    <button onclick="enterRoom('training')">🏋 Training Grounds</button>
+    <button onclick="enterRoom('computer')">💻 Computer Room</button>
+    <button onclick="enterRoom('summoning')">🔮 Summoning Room 666</button>
+    <div id="dynasty-content"></div>
+  </div>
+
+  <!-- Trần Hoàng Nam -->
+  <div id="tran" class="room">
+    <h2>Trần Hoàng Nam's Dynasty</h2>
+    <button onclick="enterRoom('banhmi')">🥖 Bánh Mì Store</button>
+    <button onclick="enterRoom('computer')">💻 Computer Room</button>
+    <button onclick="enterRoom('summoning')">🔮 Summoning Room 666</button>
+    <div id="dynasty-content"></div>
+  </div>
+
+  <!-- Lê Văn Lâm -->
+  <div id="levanlam" class="room">
+    <h2>Lê Văn Lâm's Dynasty</h2>
+    <button onclick="enterRoom('computer')">💻 Computer Room</button>
+    <button onclick="enterRoom('summoning')">🔮 Summoning Room 666</button>
+    <div id="dynasty-content"></div>
+  </div>
+
+  <!-- Simeon Hansen -->
+  <div id="simeon" class="room">
+    <h2>Simeon Hansen's Dynasty</h2>
+    <button onclick="enterRoom('computer')">💻 Computer Room</button>
+    <button onclick="enterRoom('summoning')">🔮 Summoning Room 666</button>
+    <div id="dynasty-content"></div>
+  </div>
+
+  <!-- Phạm Hoàng Hải -->
+  <div id="phamhai" class="room">
+    <h2>Phạm Hoàng Hải's Dynasty</h2>
+    <button onclick="enterRoom('computer')">💻 Computer Room</button>
+    <button onclick="enterRoom('summoning')">🔮 Summoning Room 666</button>
+    <div id="dynasty-content"></div>
+  </div>
+
+  <!-- Trần Khôi Nguyên -->
+  <div id="trankhoi" class="room">
+    <h2>Trần Khôi Nguyên's Dynasty</h2>
+    <button onclick="enterRoom('computer')">💻 Computer Room</button>
+    <button onclick="enterRoom('summoning')">🔮 Summoning Room 666</button>
+    <div id="dynasty-content"></div>
+  </div>
+
+  <!-- Phạm Bích Thủy -->
+  <div id="phambich" class="room">
+    <h2>Phạm Bích Thủy's Dynasty</h2>
+    <button onclick="enterRoom('computer')">💻 Computer Room</button>
+    <button onclick="enterRoom('summoning')">🔮 Summoning Room 666</button>
+    <div id="dynasty-content"></div>
+  </div>
+
+  <script>
+    let currentRoom = null;
+    let coins = 100;
+    let strength = 5;
+    let health = 20;
+
+    function openDynasty(id) {
+      document.querySelectorAll('.room').forEach(r => r.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById(id).querySelector('#dynasty-content').innerHTML = '';
+    }
+
+    function enterRoom(type) {
+      let content = '';
+      if(type==='icecream') {
+        content = `<h3>Ice Cream Store</h3>
+          <p>Coins: ${coins}</p>
+          <button onclick="buyItem(20,'Ice Cream')">Buy Ice Cream (20 coins)</button>
+          <div class='log' id='storeLog'></div>`;
+      }
+      else if(type==='banhmi') {
+        content = `<h3>Bánh Mì Store</h3>
+          <p>Coins: ${coins}</p>
+          <button onclick="buyItem(15,'Bánh Mì')">Buy Bánh Mì (15 coins)</button>
+          <div class='log' id='storeLog'></div>`;
+      }
+      else if(type==='arena') {
+        health = 20;
+        let enemyHP = 15;
+        content = `<h3>Combat Arena</h3>
+          <p>Your Health: <span id='hp'>${health}</span></p>
+          <p>Enemy Health: <span id='ehp'>${enemyHP}</span></p>
+          <button onclick="arenaTurn(${enemyHP})">Attack</button>
+          <div class='log' id='arenaLog'></div>`;
+      }
+      else if(type==='training') {
+        content = `<h3>Training Grounds</h3>
+          <p>Strength: ${strength}</p>
+          <button onclick='train()'>Train (+1 strength)</button>
+          <div class='log' id='trainLog'></div>`;
+      }
+      else if(type==='computer') {
+        content = `<h3>Computer Room</h3>
+          <p>Dynasty Data</p>
+          <p>Coins: ${coins}, Strength: ${strength}</p>`;
+      }
+      else if(type==='summoning') {
+        content = `<h3>Summoning Room 666</h3>
+          <button onclick='summon()'>Summon Ritual</button>
+          <div class='log' id='summonLog'></div>`;
+      }
+      document.querySelector('.room.active #dynasty-content').innerHTML = content;
+    }
+
+    function buyItem(cost,item) {
+      if(coins>=cost) {
+        coins -= cost;
+        document.getElementById('storeLog').innerText = `You bought ${item}. Remaining coins: ${coins}`;
+      } else {
+        document.getElementById('storeLog').innerText = `Not enough coins!`;
+      }
+    }
+
+    function arenaTurn(enemyHP) {
+      let damage = Math.floor(Math.random()*strength)+1;
+      enemyHP -= damage;
+      document.getElementById('ehp').innerText = enemyHP;
+      document.getElementById('arenaLog').innerText = `You deal ${damage} damage!`;
+      if(enemyHP<=0) {
+        coins+=20;
+        document.getElementById('arenaLog').innerText += ` You win! Earned 20 coins.`;
+        return;
+      }
+      // enemy attacks
+      let enemyDamage = Math.floor(Math.random()*5)+1;
+      health -= enemyDamage;
+      document.getElementById('hp').innerText = health;
+      document.getElementById('arenaLog').innerText += ` Enemy hits back for ${enemyDamage}!`;
+      if(health<=0) {
+        document.getElementById('arenaLog').innerText += ` You lost...`;
+      }
+    }
+
+    function train() {
+      strength++;
+      document.getElementById('trainLog').innerText = `You trained hard! Strength is now ${strength}.`;
+    }
+
+    function summon() {
+      const outcomes = ["A demon appears!","A blessing of coins (+50)!","A cursed sword (+3 strength)","Nothing happens... spooky silence."];
+      let choice = outcomes[Math.floor(Math.random()*outcomes.length)];
+      if(choice.includes('coins')) coins+=50;
+      if(choice.includes('strength')) strength+=3;
+      document.getElementById('summonLog').innerText = choice;
+    }
+  </script>
+</body>
+</html>
